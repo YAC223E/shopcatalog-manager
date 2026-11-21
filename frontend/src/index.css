@@ -1,0 +1,261 @@
+@import "@fontsource-variable/bricolage-grotesque";
+@import "@fontsource-variable/manrope";
+@import "tailwindcss";
+
+@theme {
+  --font-sans: "Manrope Variable", ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
+  --font-display: "Bricolage Grotesque Variable", "Manrope Variable", ui-sans-serif, system-ui, sans-serif;
+
+  --color-canvas: #0b0908;
+  --color-canvas-soft: #0f0c0a;
+  --color-panel: #16110e;
+  --color-raised: #1e1713;
+  --color-inset: #100d0b;
+  --color-line: #2b241e;
+  --color-line-strong: #3d3229;
+  --color-cream: #f4eee3;
+  --color-muted: #a99d8e;
+  --color-faint: #7e7265;
+  --color-accent: #f0b64a;
+  --color-accent-bright: #f8cc78;
+  --color-accent-deep: #d99a2b;
+  --color-jade: #5fce9d;
+  --color-jade-deep: #2f8c66;
+  --color-coral: #f08070;
+  --color-clay: #d57b50;
+
+  --radius-4xl: 2rem;
+  --radius-5xl: 2.5rem;
+
+  --shadow-card: 0 24px 60px -32px rgb(0 0 0 / 0.75);
+}
+
+@layer base {
+  :root {
+    color-scheme: dark;
+  }
+
+  html {
+    -webkit-text-size-adjust: 100%;
+    text-rendering: optimizeLegibility;
+  }
+
+  body {
+    min-width: 320px;
+    min-height: 100dvh;
+    margin: 0;
+    background-color: var(--color-canvas);
+    background-image:
+      radial-gradient(1100px 650px at 82% -12%, rgb(240 182 74 / 0.055), transparent 65%),
+      radial-gradient(900px 600px at -8% 105%, rgb(213 123 80 / 0.04), transparent 65%);
+    background-attachment: fixed;
+    color: var(--color-cream);
+    font-family: var(--font-sans);
+    font-size: 15px;
+    line-height: 1.55;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  #root {
+    min-height: 100dvh;
+  }
+
+  h1,
+  h2,
+  h3,
+  h4 {
+    font-family: var(--font-display);
+    font-weight: 600;
+    letter-spacing: -0.025em;
+    line-height: 1.1;
+  }
+
+  button,
+  input,
+  select,
+  textarea {
+    font: inherit;
+  }
+
+  button {
+    cursor: pointer;
+  }
+
+  button:disabled {
+    cursor: not-allowed;
+  }
+
+  ::selection {
+    background: rgb(240 182 74 / 0.3);
+    color: var(--color-cream);
+  }
+
+  :where(a, button, input, select, textarea, [tabindex]):focus-visible {
+    outline: 2px solid var(--color-accent);
+    outline-offset: 3px;
+  }
+
+  input:-webkit-autofill,
+  input:-webkit-autofill:hover,
+  input:-webkit-autofill:focus {
+    -webkit-text-fill-color: var(--color-cream);
+    box-shadow: 0 0 0 1000px var(--color-inset) inset;
+    caret-color: var(--color-cream);
+    transition: background-color 5000s ease-in-out 0s;
+  }
+
+  * {
+    scrollbar-width: thin;
+    scrollbar-color: var(--color-line-strong) transparent;
+  }
+
+  ::-webkit-scrollbar {
+    width: 10px;
+    height: 10px;
+  }
+
+  ::-webkit-scrollbar-thumb {
+    background: var(--color-line-strong);
+    border-radius: 999px;
+    border: 3px solid var(--color-canvas);
+  }
+}
+
+/* The storefront "woven edge" used sparingly as the brand's signature. */
+.woven-strip {
+  background-image: repeating-linear-gradient(
+    90deg,
+    #f0b64a 0px,
+    #f0b64a 18px,
+    #b9673f 18px,
+    #b9673f 36px,
+    #3d7c61 36px,
+    #3d7c61 54px,
+    #e9ddc8 54px,
+    #e9ddc8 60px
+  );
+}
+
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+
+.mask-fade-b {
+  -webkit-mask-image: linear-gradient(to bottom, black 55%, transparent 100%);
+  mask-image: linear-gradient(to bottom, black 55%, transparent 100%);
+}
+
+.auth-grid {
+  background-image:
+    linear-gradient(rgb(244 238 227 / 0.035) 1px, transparent 1px),
+    linear-gradient(90deg, rgb(244 238 227 / 0.035) 1px, transparent 1px);
+  background-size: 48px 48px;
+  -webkit-mask-image: radial-gradient(ellipse at 50% 40%, black 10%, transparent 72%);
+  mask-image: radial-gradient(ellipse at 50% 40%, black 10%, transparent 72%);
+}
+
+.safe-bottom {
+  padding-bottom: max(0.85rem, env(safe-area-inset-bottom));
+}
+
+/* Native dialogs give us a real focus trap and Escape handling. */
+dialog {
+  color: inherit;
+}
+
+dialog::backdrop {
+  background: rgb(6 4 3 / 0.74);
+  -webkit-backdrop-filter: blur(5px);
+  backdrop-filter: blur(5px);
+  animation: backdrop-in 180ms ease-out both;
+}
+
+.dialog-sheet[open] {
+  animation: sheet-in 320ms cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.dialog-center[open] {
+  animation: dialog-in 220ms cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+@keyframes backdrop-in {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes sheet-in {
+  from {
+    opacity: 0.5;
+    transform: translateX(36px);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+@keyframes dialog-in {
+  from {
+    opacity: 0;
+    transform: translateY(10px) scale(0.98);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+@keyframes fade-up {
+  from {
+    opacity: 0;
+    transform: translateY(12px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@media (max-width: 640px) {
+  @keyframes sheet-in {
+    from {
+      opacity: 0.7;
+      transform: translateY(32px);
+    }
+    to {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  }
+}
+
+.animate-fade-up {
+  animation: fade-up 480ms cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.animate-fade-up-late {
+  animation: fade-up 520ms 80ms cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  ::before,
+  ::after {
+    scroll-behavior: auto !important;
+    animation-duration: 0.01ms !important;
+    animation-delay: 0ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
